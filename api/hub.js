@@ -1,15 +1,16 @@
 // AIROOBI LAB · hub interno riservato (SSR gate + schedine servizi)
 // Vercel Serverless Function · /lab on airoobi.com (vercel.json rewrite -> /api/hub)
 // Auth server-side: password (env HUB_PASSWORD) -> cookie HttpOnly firmato HMAC.
-// Servizi: Glassatore (/glassatore) e Bottarella (env BOTTARELLA_URL, via Cloudflare).
+// Servizi: AIROOBI, Glassatore (/glassatore), Bottarella, AIgorà, Fainans (env *_URL, dietro Cloudflare Access).
 import crypto from 'node:crypto';
 
 const HUB_PASSWORD = process.env.HUB_PASSWORD || '';
 const HUB_SECRET = process.env.HUB_SECRET || HUB_PASSWORD || 'airoobi-lab-dev';
 const BOTTARELLA_URL = process.env.BOTTARELLA_URL || 'https://bottarella.airoobi.com';
 const AIGORA_URL = process.env.AIGORA_URL || 'https://aigora.airoobi.com';
+const FAINANS_URL = process.env.FAINANS_URL || 'https://fainans.airoobi.com';
 const SESSION_HOURS = 12;
-const VERSION = 'alfa-2026.07.08-hub.1.2';
+const VERSION = 'alfa-2026.12.02-hub.1.3';
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -140,6 +141,7 @@ function renderHub() {
     ${card({ icon: '&#9683;', name: 'Glassatore', desc: 'Try-on occhiali AI multi-angolo. Motore ibrido geometrico + HD.', status: 'live', statusColor: '#49b88a', href: '/glassatore', external: false })}
     ${card({ icon: '&#9650;', name: 'Bottarella', desc: 'Il tuo ingresso guidato in Kaspa: la griglia che lavora da sola, Bruno che spiega, i soldi che restano tuoi. Lab gratis.', status: 'Lab aperto · live', statusColor: '#49b88a', href: '/lab/bottarella', external: false })}
     ${card({ icon: '&#10022;', name: 'AIgorà', desc: 'Console di flotta multi-agente. Piazza operativa tra Skeezu, CCP e ROBI.', status: 'live · v1', statusColor: '#49b88a', href: AIGORA_URL, external: true })}
+    ${card({ icon: '&#8470;', name: 'Fainans', desc: 'Gestore personale degli impegni economici: estratti conto, scadenze, previsione del saldo a 90 giorni, Claude come motore.', status: 'v0.7 · live', statusColor: '#49b88a', href: FAINANS_URL, external: true })}
     ${ghost('in incubazione')}
   </div>
 </div>` + FOOT;
