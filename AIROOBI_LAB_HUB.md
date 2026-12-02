@@ -9,8 +9,9 @@ Hub riservato che raccoglie i servizi interni dietro un gate. Pagina SSR
 - `airoobi.com/hub` → `api/hub.js` (rewrite in `vercel.json`).
 - GET senza cookie valido → **gate** (campo password).
 - POST password corretta → cookie `hub_auth` firmato (12h) → **hub** con le schedine.
-- Schedine: **Glassatore** (`/glassatore`, pubblico) e **Bottarella** (link a
-  `BOTTARELLA_URL`, protetto a parte da Cloudflare Access).
+- Schedine: **AIROOBI** (airoobi.app), **Glassatore** (`/glassatore`, pubblico), **Bottarella**
+  (`BOTTARELLA_URL`), **AIgorà** (`AIGORA_URL`) e **Fainans** (`FAINANS_URL`, default
+  `https://fainans.airoobi.com`, dal 2 dic 2026); Bottarella/AIgorà/Fainans sono protetti a parte da Cloudflare Access.
 - `?logout=1` → esci.
 - Il gate **fallisce chiuso**: senza `HUB_PASSWORD` non entra nessuno.
 
